@@ -536,7 +536,7 @@ function topTable(list, k, P, total){
 }
 function drawNarasi(rows,P){
   const k=state.p, n=NARR[k], total=rows.reduce((a,d)=>a+d.pmtb[k],0)||1;
-  const by=(arr)=>arr.filter(d=>d.pmtb[k]>0.004).sort((a,b)=>b.pmtb[k]-a.pmtb[k]).slice(0,5);
+  const topN = k==='fy_27' ? 10 : 5; const by=(arr)=>arr.filter(d=>d.pmtb[k]>0.004).sort((a,b)=>b.pmtb[k]-a.pmtb[k]).slice(0,topN);
   const besar=by(rows.filter(d=>d.kelompok==='Pasti')), dan=by(rows.filter(d=>d.kelompok==='Likely'));
   document.getElementById('narrT').textContent = n ? `Narasi PMTB ${n.judul}` : `Proyek Penyumbang Utama · ${P.l}`;
   document.getElementById('narrChip').innerHTML = n ? `<span class="chip ${/melambat/.test(n.ringkas)?'dn':''}">PMTB riil FPP: ${esc(n.ringkas)}</span>` : '';
@@ -546,7 +546,7 @@ function drawNarasi(rows,P){
   document.getElementById('topBesar').innerHTML = topTable(besar,k,P,total);
   document.getElementById('topDan').innerHTML = topTable(dan,k,P,total);
   const sb=besar.reduce((a,d)=>a+d.pmtb[k],0), sd=dan.reduce((a,d)=>a+d.pmtb[k],0);
-  document.getElementById('narrNote').innerHTML = `<b>Catatan:</b> tabel menampilkan 5 proyek Pasti dan 5 proyek Likely dengan estimasi PMTB terbesar pada ${P.l}, mengikuti filter di atas. Bersama-sama ${rpT(sb+sd)} atau ${nf0.format(100*(sb+sd)/total)}% dari total ${rpT(total)}. Proyek Danantara mencakup proyek yang melibatkan Danantara/INA sebagai pemegang saham, termasuk lewat BUMN.`;
+  document.getElementById('narrNote').innerHTML = `<b>Catatan:</b> tabel menampilkan hingga ${topN} proyek Pasti dan ${topN} proyek <i>Likely</i> dengan estimasi PMTB terbesar pada ${P.l}, mengikuti filter di atas. Bersama-sama ${rpT(sb+sd)} atau ${nf0.format(100*(sb+sd)/total)}% dari total ${rpT(total)}. Proyek Danantara mencakup proyek yang melibatkan Danantara/INA sebagai pemegang saham, termasuk lewat BUMN.`;
 }
 
 /* ---------- 2. Perubahan ---------- */
